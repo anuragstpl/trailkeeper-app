@@ -395,7 +395,6 @@ extension UIColor {
   }
 }
 
-@_cdecl("init_plugin_mobilekit")
 extension MobileKitPlugin: CLLocationManagerDelegate {
   func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
     for l in locations { record(l) }
@@ -423,6 +422,7 @@ extension MobileKitPlugin: CLLocationManagerDelegate {
   }
 }
 
+@_cdecl("init_plugin_mobilekit")
 func initPlugin() -> Plugin {
   return MobileKitPlugin()
 }
