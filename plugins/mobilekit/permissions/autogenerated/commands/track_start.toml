@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-track-start"
+description = "Enables the track_start command without any pre-configured scope."
+commands.allow = ["track_start"]
+
+[[permission]]
+identifier = "deny-track-start"
+description = "Denies the track_start command without any pre-configured scope."
+commands.deny = ["track_start"]

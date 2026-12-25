@@ -1,0 +1,13 @@
+[package]
+name = "trailkeeper-core"
+version = "0.1.0"
+edition = "2021"
+description = "Trailkeeper core: GPX, track and route statistics, pace estimates, route following, sunrise and sunset, map tile areas and the offline tile store"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+quick-xml = "0.37"
+png = "0.17"
+rusqlite = { version = "0.32", features = ["bundled"] }

@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-location-start"
+description = "Enables the location_start command without any pre-configured scope."
+commands.allow = ["location_start"]
+
+[[permission]]
+identifier = "deny-location-start"
+description = "Denies the location_start command without any pre-configured scope."
+commands.deny = ["location_start"]

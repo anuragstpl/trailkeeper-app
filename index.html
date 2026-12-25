@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light" />
+    <title>Trailkeeper</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- THE MAP (always underneath) ------------------------------------------------- -->
+      <div id="map" aria-label="Map"></div>
+      <div id="box" hidden aria-label="Area to save">
+        <i data-corner="nw"></i><i data-corner="ne"></i><i data-corner="sw"></i><i data-corner="se"></i>
+      </div>
+
+      <section id="scr-map" class="layer" aria-label="Map">
+        <div class="chips">
+          <span id="chip-net" class="chip dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20v-3M9 20v-6M14 20v-9M19 20V7"/></svg><span id="chip-net-t">Checking…</span></span>
+          <span id="chip-gps" class="chip" hidden><i class="dot"></i><span id="chip-gps-t">GPS</span></span>
+        </div>
+        <div class="side">
+          <button id="btn-north" class="round" aria-label="Point north up"><svg id="north-needle" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 10h-8z" fill="#d9481c"/><path d="M12 22l-4-10h8z" fill="#14281f"/></svg></button>
+          <button id="btn-layers" class="round" aria-label="Map layers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+          <button id="btn-locate" class="round" aria-label="Show where I am"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" fill="currentColor"/></svg></button>
+        </div>
+
+        <div id="panel" class="panel">
+          <div id="panel-idle">
+            <div class="idle-head">
+              <div>
+                <b id="idle-title">Trailkeeper</b>
+                <small id="idle-sub">Offline maps and GPS for the trail</small>
+              </div>
+              <button id="btn-settings" class="icon-btn" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+            </div>
+            <button id="btn-record" class="big-btn orange"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg>Record a hike</button>
+            <div class="row2">
+              <button id="go-routes" class="tile-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg><span><b>Routes</b><small id="routes-count">Import GPX or record</small></span></button>
+              <button id="go-maps" class="tile-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span><b>Offline maps</b><small id="maps-count">Save an area</small></span></button>
+            </div>
+          </div>
+
+          <div id="panel-live" hidden>
+            <div class="live-head">
+              <b id="live-name">Recording</b>
+              <span id="live-chip" class="status ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span id="live-chip-t">On route</span></span>
+            </div>
+            <div class="live-stats">
+              <div><b id="ls-a">0.0<small>km</small></b><span id="ls-a-l">walked</span></div>
+              <div><b id="ls-b">0<small>m</small></b><span id="ls-b-l">climbed</span></div>
+              <div><b id="ls-c">0:00</b><span id="ls-c-l">moving</span></div>
+            </div>
+            <div id="live-sun" class="sun" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/></svg><span id="live-sun-t"></span></div>
+            <svg id="live-profile" class="mini-profile" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true" hidden></svg>
+            <div class="live-btns">
+              <button id="btn-stop" class="act stop"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg><span id="btn-stop-t">Stop</span></button>
+              <button id="btn-spot" class="act"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Mark spot</button>
+              <button id="btn-back" class="act"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span id="btn-back-t">Way back</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROUTES ---------------------------------------------------------------------- -->
+      <section id="scr-routes" class="screen" aria-label="Routes" hidden>
+        <header class="top">
+          <button id="routes-back" class="icon-btn" aria-label="Back to the map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="top-title"><h1>Routes</h1><small>Imported and recorded</small></div>
+          <button id="btn-import" class="pill-btn ghost">Import GPX</button>
+        </header>
+        <div class="scroll"><div id="route-list"></div></div>
+      </section>
+
+      <!-- ROUTE DETAILS (the map shows above) --------------------------------------------- -->
+      <section id="scr-route" class="layer" aria-label="Route" hidden>
+        <div class="float-top">
+          <button id="route-back" class="round" aria-label="Back to routes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span id="route-saved" class="chip dark" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Saved offline</span>
+        </div>
+        <div class="sheet-page" id="route-page">
+          <div class="scroll" id="route-body"></div>
+          <div class="page-actions">
+            <button id="route-go" class="big-btn orange"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" fill="currentColor"/></svg>Start navigation</button>
+            <button id="route-more" class="sq-btn" aria-label="Share, rename or delete"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFLINE MAPS (the map shows above) ---------------------------------------------- -->
+      <section id="scr-maps" class="layer" aria-label="Offline maps" hidden>
+        <div class="float-top wide">
+          <button id="maps-back" class="round" aria-label="Back to the map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="chip dark">Drag the box to fit your trip</span>
+        </div>
+        <div class="sheet-page" id="maps-page">
+          <div class="scroll">
+            <div class="maps-head">
+              <div><h2>Offline maps</h2><small>Download once, navigate with zero bars</small></div>
+            </div>
+            <div class="area-row">
+              <div><b id="area-size">–</b><small id="area-what">Trails, contours, water, huts and peaks</small></div>
+              <div class="seg" role="radiogroup" aria-label="Map detail">
+                <button id="kind-basic" role="radio" aria-checked="false" data-kind="basic">Basic</button>
+                <button id="kind-hiking" role="radio" aria-checked="true" data-kind="hiking">Hiking</button>
+              </div>
+            </div>
+            <button id="btn-download" class="big-btn dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span id="btn-download-t">Download this area · free</span></button>
+            <div id="dl-progress" class="progress" hidden><i id="dl-bar"></i></div>
+            <div class="storage"><b>On this phone</b><small id="storage-t"></small></div>
+            <div id="pack-list" class="card-list"></div>
+            <p class="tip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>Download before you leave Wi-Fi. Your GPS works without signal.</p>
+            <p class="credit">Map data © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap. Terrain: Mapzen, AWS Open Data.</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="scrim" class="scrim" hidden></div>
+      <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden></div>
+      <div id="toast" class="toast" role="status" hidden></div>
+      <input id="gpx-file" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml,application/octet-stream" hidden />
+    </div>
+  </body>
+</html>

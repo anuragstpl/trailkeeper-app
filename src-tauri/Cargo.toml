@@ -1,0 +1,44 @@
+[package]
+name = "trailkeeper"
+version = "0.1.0"
+description = "Trailkeeper: offline trail maps and GPS for hiking"
+authors = ["Anurag"]
+edition = "2021"
+license = "MIT"
+
+[lib]
+# The `_lib` suffix keeps the lib name distinct from the bin name (a Windows quirk).
+name = "trailkeeper_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+trailkeeper-core = { path = "../crates/trailkeeper-core" }
+tauri-plugin-mobilekit = { path = "../plugins/mobilekit" }
+log = "0.4"
+ureq = { version = "2.12", default-features = false, features = ["tls", "json"] }
+flate2 = "1"
+
+# Test (debug) builds: optimised and without debug info, so the APK stays small.
+[profile.dev]
+debug = false
+strip = "debuginfo"
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev.package.trailkeeper-core]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

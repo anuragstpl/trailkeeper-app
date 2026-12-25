@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-track-status"
+description = "Enables the track_status command without any pre-configured scope."
+commands.allow = ["track_status"]
+
+[[permission]]
+identifier = "deny-track-status"
+description = "Denies the track_status command without any pre-configured scope."
+commands.deny = ["track_status"]
