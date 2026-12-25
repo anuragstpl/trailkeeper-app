@@ -160,6 +160,8 @@ export function mockBackend(): (cmd: string, args?: Record<string, unknown>) => 
         routes.push(r);
         return meta(r);
       }
+      case "fill_heights":
+        return meta(get(a.id));
       case "rename_route": {
         const r = get(a.id);
         r.name = a.name;

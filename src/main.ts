@@ -805,13 +805,21 @@ async function openRoute(id: string): Promise<void> {
   const goalWpt = detail.wpts.filter((w) => w.off < 150);
   // time at your pace: to the top for out-and-back, else the whole route
   const prof = detail.profile;
-  const est = estimateMs(prof, settings.pace);
+  const est = prof.length > 1 ? estimateMs(prof, settings.pace) : flatMs(s.distance, settings.pace);
   const topIdx = prof.length ? prof.reduce((b, p, i) => (p[1] > prof[b][1] ? i : b), 0) : 0;
   const outBack = m.shape === "out-and-back";
   const oneWay = outBack ? m.stats.distance / 2 : m.stats.distance;
   const toTopMs = outBack && prof.length ? estimateMs(prof.slice(0, topIdx + 1), settings.pace) : est;
   const saved = m.bbox ? V.packs.some((p) => p.status === "ready" && p.bbox.west <= m.bbox!.west && p.bbox.east >= m.bbox!.east && p.bbox.south <= m.bbox!.south && p.bbox.north >= m.bbox!.north) : false;
   $("route-saved").hidden = !saved;
+  if (saved && !s.hasEle && !filled.has(m.id)) {
+    filled.add(m.id);
+    void call<RouteMeta>("fill_heights", { id: m.id })
+      .then((nm) => {
+        if (nm.stats.hasEle && screen === "route" && detail?.meta.id === m.id) void refresh().then(() => openRoute(m.id));
+      })
+      .catch(() => {});
+  }
   const climb = outBack ? climbTo(prof, topIdx) : s.gain;
   $("route-body").innerHTML = `<h1 class="rt-title">${esc(m.name)}</h1>
     <div><span class="tag ${m.difficulty}">${DIFF[m.difficulty]}</span><span class="tag">${SHAPE[m.shape]}</span><span class="tag">${m.source === "recorded" ? `Recorded ${day(m.createdMs)}` : "Imported GPX"}</span></div>
@@ -831,6 +839,11 @@ async function openRoute(id: string): Promise<void> {
     drawOverlays();
     fitPoints(detail!.pts, mapPadding());
   });
+}
+
+// Tobler's hiking function on flat ground (about 5 km/h), scaled by the hiker's pace
+function flatMs(distance: number, pace: number): number {
+  return (distance / 1000 / (6 * Math.exp(-3.5 * 0.05))) * pace * 3600000;
 }
 
 function estimateMs(prof: [number, number][], pace: number): number {
@@ -1118,11 +1131,36 @@ async function updatePack(id: string): Promise<void> {
   }
 }
 
+// routes imported without heights get them from the terrain once their area is saved
+const filled = new Set<string>();
+async function fillHeightsIn(packId: string): Promise<void> {
+  const pack = V.packs.find((p) => p.id === packId);
+  if (!pack) return;
+  const b = pack.bbox;
+  let changed = false;
+  for (const r of V.routes) {
+    if (r.stats.hasEle || !r.bbox) continue;
+    if (r.bbox.west < b.west || r.bbox.east > b.east || r.bbox.south < b.south || r.bbox.north > b.north) continue;
+    try {
+      const nm = await call<RouteMeta>("fill_heights", { id: r.id });
+      filled.add(r.id);
+      if (nm.stats.hasEle) changed = true;
+    } catch {
+      /* the route stays without heights */
+    }
+  }
+  if (changed) {
+    await refresh();
+    if (screen === "route" && detail) void openRoute(detail.meta.id);
+  }
+}
+
 function onPackEvent(e: PackEvent): void {
   dl = e;
   if (e.status !== "downloading") {
     void refresh().then(() => {
       if (e.status === "ready") {
+        void fillHeightsIn(e.id);
         toast("Map saved for offline use");
         noteGoodMoment();
         askIfDue(3);
