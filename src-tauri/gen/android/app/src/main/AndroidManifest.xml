@@ -21,11 +21,11 @@
             </intent-filter>
         </activity>
 
-        <!-- AdMob app ID: Google's test app until Trailkeeper's own is made. Debug builds always request
+        <!-- AdMob app ID for Trailkeeper (Android). Debug builds still request
              Google's test ad units, see src/ads.ts. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-8720815874378650~6226596916" />
 
         <provider
           android:name="androidx.core.content.FileProvider"

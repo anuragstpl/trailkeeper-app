@@ -10,8 +10,8 @@ const TEST = {
 };
 
 const LIVE = {
-  android: "__ANDROID_BANNER__",
-  ios: "__IOS_BANNER__",
+  android: "ca-app-pub-8720815874378650/1904208529",
+  ios: "ca-app-pub-8720815874378650/3572513414",
 };
 
 // Tauri sets TAURI_ENV_DEBUG=true for `tauri dev` and `tauri build --debug`.
