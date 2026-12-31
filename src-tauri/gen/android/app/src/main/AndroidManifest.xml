@@ -25,7 +25,7 @@
              Google's test ad units, see src/ads.ts. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-8720815874378650~6226596916" />
+            android:value="ca-app-pub-8720815874378650~7496804761" />
 
         <provider
           android:name="androidx.core.content.FileProvider"

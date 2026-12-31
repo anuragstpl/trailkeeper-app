@@ -10,7 +10,7 @@ const TEST = {
 };
 
 const LIVE = {
-  android: "ca-app-pub-8720815874378650/1904208529",
+  android: "ca-app-pub-8720815874378650/3646451445",
   ios: "ca-app-pub-8720815874378650/3572513414",
 };
 
